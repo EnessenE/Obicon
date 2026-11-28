@@ -50,9 +50,16 @@ public class ObiconServerFactory : WebApplicationFactory<Program>
             ["Serilog:WriteTo:1:Name"] = "Xunit",
         }));
 
-        Environment.SetEnvironmentVariable(
-            "ServerSettings__NodeAutoEnrollmentEnabled",
-            EnrollmentEnabled ? "true" : null);
+        // Per-host setting, not a process-wide environment variable: env vars are shared
+        // across all factories in the test process, so a concurrently built disabled
+        // factory could clear the flag between this host's config load and a request,
+        // making the enabled server answer 403 Forbidden (CI flake). Only set the key
+        // when enabling: UseSetting(key, null) would still mark the section as existing
+        // and the setting would read as forced-but-unset
+        if (EnrollmentEnabled)
+        {
+            builder.UseSetting("ServerSettings:NodeAutoEnrollmentEnabled", "true");
+        }
     }
 
     protected override void Dispose(bool disposing)

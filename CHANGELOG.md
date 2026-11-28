@@ -10,6 +10,14 @@ The CI pipeline publishes `ghcr.io/enessene/obicon/server:<server version>` and
 `node-vx.y.z` with the matching section below as notes. The frontend has no
 separate version; its changes are listed under the server release.
 
+## [Server 0.6.0] - 2026-11-28
+
+- Dependency updates: OpenTelemetry 1.19.x -> 1.21.0, Serilog.AspNetCore 10.0.0 -> 11.0.0, Npgsql.EntityFrameworkCore.PostgreSQL 10.0.0 -> 10.0.4, Microsoft.EntityFrameworkCore.Design 10.0.0 -> 10.0.15 (EF Core and Mvc.Testing stay on the 10.0.x line: their 11.0.0 packages target .NET 11 only), Microsoft.NET.Test.Sdk 18.10.1 -> 18.12.0, Testcontainers 4.15.0 -> 4.17.0, xunit.runner.visualstudio 4.0.0 -> 4.0.1, Swashbuckle.AspNetCore 6.5.0 -> 9.0.6 (10.x/11.x move to the Microsoft.OpenApi 2/3 reference API and need a dedicated migration)
+
+## [Node 0.6.0] - 2026-11-28
+
+- Dependency updates: Microsoft.Extensions.Hosting 10.0.12 -> 11.0.0, OpenTelemetry 1.19.x -> 1.21.0, Serilog.Extensions.Hosting 10.0.0 -> 11.0.0, Serilog.Settings.Configuration 10.0.1 -> 11.0.0, Microsoft.NET.Test.Sdk 18.10.1 -> 18.12.0
+
 ## [Server 0.5.1] - 2026-10-11
 
 ### Server
